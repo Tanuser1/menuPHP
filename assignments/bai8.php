@@ -13,11 +13,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $countPositive = 0;
     $countNegative = 0;
 
-    foreach ($numbers as $num) {
-      if ($num > 0) $countPositive++;
-      elseif ($num < 0) $countNegative++;
-    }
-
     $result = [
       'numbers' => $numbers,
       'positive' => $countPositive,
@@ -124,12 +119,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <body>
   <div class="card">
-    <h2>BÀI 8: ĐẾM PHẦN TỬ ÂM & DƯƠNG</h2>
+    <h2>BÀI 8: ĐẾM PHẦN TỬ ÂM, DƯƠNG & 0</h2>
     <form method="post" class="section">
       <div class="form-group">
         <label for="arr">Nhập 10 số nguyên (cách nhau bằng dấu phẩy):</label>
         <input type="text" id="arr" name="arr"
-          value="<?php echo isset($_POST['arr']) ? htmlspecialchars($_POST['arr']) : '1,-2,3,-4,5,6,-7,8,-9,10' ?>"
+          value="<?php echo isset($_POST['arr']) ? htmlspecialchars($_POST['arr']) : '1,-2,0,3,-4,0,5,-6,7,0' ?>"
           required>
       </div>
       <button type="submit" class="btn">Đếm</button>
@@ -145,7 +140,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <pre><?php
               echo "Mảng: " . implode(', ', $result['numbers']) . "\n";
               echo "Số phần tử dương: " . $result['positive'] . "\n";
-              echo "Số phần tử âm: " . $result['negative'];
+              echo "Số phần tử âm: " . $result['negative'] . "\n";
               ?></pre>
       </div>
     <?php } ?>

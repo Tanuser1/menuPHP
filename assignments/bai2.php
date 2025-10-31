@@ -13,26 +13,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   } elseif ($n > 1000000) {
     $error = "Giá trị n quá lớn, vui lòng nhập nhỏ hơn 1,000,000";
   } else {
-    $sumA = 0;
-    $i = 1;
-    while ($i <= $n) {
+    $sumA = 0.0;
+    for ($i = 1; $i <= $n; $i++) {
       $sumA += $i / ($i + 1);
-      $i++;
     }
     $resultA = $sumA;
 
-    $sumB = 0;
+    $sumB = 0.0;
     $j = 1;
     while (true) {
       $denominator = $j + 1;
       $term = 1 / $denominator;
-
-      if ($term <= 0.0001) {
-        break;
-      }
-
+      if ($term <= 0.0001) break;
       $sumB += $term;
-      $j += 2; // tăng theo số chẵn
+      $j += 2;
     }
     $resultB = $sumB;
   }
@@ -59,16 +53,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       padding: 16px;
       max-width: 720px;
       margin: 0 auto;
-      background: rgba(255, 255, 255, 0.9);
+      background: #fff
     }
 
     h2 {
-      color: black;
-      text-align: center;
+      color: #111;
+      text-align: center
+    }
+
+    .section {
+      margin-top: 16px
+    }
+
+    .problem {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 12px
     }
 
     .form-group {
-      margin-bottom: 16px
+      margin-top: 12px
     }
 
     label {
@@ -93,25 +98,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       padding: 10px 14px;
       border-radius: 6px;
       cursor: pointer;
-      font-weight: bold;
+      font-weight: bold
     }
 
     .btn:hover {
       background: #00bcd4;
-      color: #002833;
-    }
-
-    .section {
-      margin-top: 16px
-    }
-
-    pre {
-      white-space: pre-wrap;
-      word-break: break-word;
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 6px;
-      padding: 12px
+      color: #002833
     }
 
     .error {
@@ -131,35 +123,54 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       border-radius: 6px;
       margin-top: 8px
     }
+
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 12px
+    }
   </style>
 </head>
 
 <body>
   <div class="card">
     <h2>BÀI 2: TÍNH TỔNG CÁC CHUỖI SỐ</h2>
+
+    <div class="problem section">
+      <strong>Đề bài</strong><br />
+      a) Tính tổng: T = 1/2 + 2/3 + 3/4 + ... + n/(n+1)<br />
+      b) Tính tổng: T = 1/2 + 1/4 + 1/6 + ...
+    </div>
+
     <form method="post" class="section">
       <div class="form-group">
         <label for="n">Nhập n:</label>
-        <input type="number" id="n" name="n" value="<?php echo isset($_POST['n']) ? htmlspecialchars($_POST['n']) : '10' ?>" min="1" max="1000000" required>
+        <input type="number" id="n" name="n"
+          value="<?= isset($_POST['n']) ? htmlspecialchars($_POST['n']) : '10' ?>"
+          min="1" max="1000000" required>
       </div>
       <button type="submit" class="btn">Tính toán</button>
     </form>
 
-    <?php if ($error) { ?>
-      <div class="error"><?php echo $error; ?></div>
-    <?php } ?>
+    <?php if (!empty($error)): ?>
+      <div class="error"><?= htmlspecialchars($error) ?></div>
+    <?php endif; ?>
 
-    <?php if ($resultA !== null && $resultB !== null) { ?>
-      <div class="success">Kết quả tính toán:</div>
+    <?php if ($resultA !== null && $resultB !== null && empty($error)): ?>
+      <div class="success">Kết quả tính toán</div>
       <div class="section">
         <pre><?php
+              $n = (int)$_POST['n'];
               echo "a) T = 1/2 + 2/3 + ... + n/(n+1)\n";
-              echo "   Với n = " . $_POST['n'] . " → Tổng = " . $resultA . "\n\n";
-              echo "b) T = 1/2 + 1/4 + 1/6 + ... + 1/(n+2)\n";
-              echo "   Với điều kiện 1/(n+2) > 0.0001 → Tổng = " . $resultB . "\n";
+              echo "   Với n = {$n} → Tổng = {$resultA}\n\n";
+              echo "b) T = 1/2 + 1/4 + 1/6 + ...\n";
+              echo "Tổng = {$resultB}\n";
               ?></pre>
       </div>
-    <?php } ?>
+    <?php endif; ?>
   </div>
 </body>
 

@@ -494,42 +494,42 @@
   </script>
 
   <script src="assignments/validate11.js"></script>
+
+  <footer>
+    <div class="footer-column">
+      <h3>Trang Web Của Bạn</h3>
+      <p>Chào mừng bạn đến với trang web lập trình sáng tạo!</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Liên Kết</h3>
+      <ul>
+        <li><a href="#">Trang Chủ</a></li>
+        <li><a href="#">Bài Tập</a></li>
+        <li><a href="#">Giới Thiệu</a></li>
+        <li><a href="#">Liên Hệ</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Liên Hệ</h3>
+      <p>Email: ttannn1104@gmail.com</p>
+      <p>Điện thoại: </p>
+      <p>Nam Định, Việt Nam</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Đăng Ký Nhận Booking :))</h3>
+      <form>
+        <input type="email" placeholder="Email">
+        <button type="submit">Đăng Ký</button>
+      </form>
+    </div>
+  </footer>
+
+  <div class="copyright">
+    © 2025 Trang Web lập trình PHP . All Rights Reserved.
+  </div>
 </body>
-
-<footer>
-  <div class="footer-column">
-    <h3>Trang Web Của Bạn</h3>
-    <p>Chào mừng bạn đến với trang web lập trình sáng tạo!</p>
-  </div>
-
-  <div class="footer-column">
-    <h3>Liên Kết</h3>
-    <ul>
-      <li><a href="#">Trang Chủ</a></li>
-      <li><a href="#">Bài Tập</a></li>
-      <li><a href="#">Giới Thiệu</a></li>
-      <li><a href="#">Liên Hệ</a></li>
-    </ul>
-  </div>
-
-  <div class="footer-column">
-    <h3>Liên Hệ</h3>
-    <p>Email: ttannn1104@gmail.com</p>
-    <p>Điện thoại: </p>
-    <p>Nam Định, Việt Nam</p>
-  </div>
-
-  <div class="footer-column">
-    <h3>Đăng Ký Nhận Booking :))</h3>
-    <form>
-      <input type="email" placeholder="Email">
-      <button type="submit">Đăng Ký</button>
-    </form>
-  </div>
-</footer>
-
-<div class="copyright">
-  © 2025 Trang Web lập trình PHP . All Rights Reserved.
-</div>
 
 </html>

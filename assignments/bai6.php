@@ -117,7 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <body>
   <div class="card">
-    <h2>BÀI 6: TÍNH n!</h2>
+    <h2>BÀI 6: TÍNH n! = n(n-1)!</h2>
     <form method="post" class="section">
       <div class="form-group">
         <label for="n">Nhập n:</label>

@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   if ($num === 0) {
     $finished = true;
-    $message = "Bạn đã nhập số 0 → chương trình dừng lại.";
+    $message = "Bạn đã nhập số 0";
   } else {
     $_SESSION['numbers'][] = $num;
     $message = "Bạn vừa nhập số: $num";
